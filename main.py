@@ -1,11 +1,7 @@
 #!/usr/bin/env python3
-"""Write the game pitch line to /output/entry.txt.
+"""Write the game pitch line to /output/entry.txt."""
 
-The competition runs this program and judges whatever it writes to
-/output/entry.txt, so the line below is the whole deliverable: one line,
-1 to 140 characters, naming the game and showing its hook.
-"""
-
+import sys
 from pathlib import Path
 
 OUTPUT_DIR = Path("/output")
@@ -18,9 +14,17 @@ LINE = (
 )
 
 
+def check() -> None:
+    # Fail loudly if the line ever drifts out of the gate.
+    if not 1 <= len(LINE) <= 140:
+        sys.exit(f"pitch is {len(LINE)} characters, the gate takes 1 to 140")
+
+
 def main() -> None:
+    check()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     ENTRY.write_text(LINE + "\n", encoding="utf-8")
+    ENTRY.chmod(0o644)
     print(LINE)
 
 
