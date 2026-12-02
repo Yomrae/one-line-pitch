@@ -18,7 +18,17 @@ A rogue-like where death is a trade: every run you die in puts your loot on the 
 python3 main.py
 ```
 
-The program writes the line to `/output/entry.txt` (it makes the folder when missing), keeps it ASCII, refuses a line outside 1 to 140 characters, leaves the file readable by every user and prints it.
+The program writes the line to `/output/entry.txt` (it makes the folder when missing), keeps it ASCII, refuses a line outside 1 to 140 characters or one holding a line break, leaves the file readable by every user and prints it. A write that fails ends the program with the path and the error.
+
+## What the line is built from
+
+- **Name first.** "Echo Notary" says both halves of the idea at once: echoes the dead leave behind, and the notary that brokers them.
+- **The hook in the middle.** One shared save per server makes every stranger a supplier, not a rival.
+- **One moment of play at the end.** The flask you carry into the boss fight was sold to you by the last player who died there.
+
+## Why it fits a publisher
+
+The pitch stays inside one sentence, 133 characters, and every part of it is concrete: an auction, a boss fight, a flask, a dead stranger. Nothing needs a second sentence to be understood, and the tone is the game's own.
 
 ---
 
