@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Write the game pitch line to /output/entry.txt."""
 
+import os
 import sys
 from pathlib import Path
 
 OUTPUT_DIR = Path("/output")
 ENTRY = OUTPUT_DIR / "entry.txt"
+MODE = 0o644
 
 # The pitch: name, hook and one moment of play, under 140 characters.
 LINE = (
@@ -22,14 +24,21 @@ def check() -> None:
         sys.exit("the pitch must be one line, with no line break inside it")
 
 
+def write(payload: bytes) -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    fd = os.open(ENTRY, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, MODE)
+    with os.fdopen(fd, "wb") as handle:
+        handle.write(payload)
+    os.chmod(ENTRY, MODE)
+
+
 def main() -> None:
     # ASCII keeps the gate's UTF-8 check and byte count beyond doubt.
-    LINE.encode("ascii")
+    payload = LINE.encode("ascii")
     check()
     # Write exactly the line, no trailing newline, readable by every user.
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    ENTRY.write_text(LINE, encoding="utf-8")
-    ENTRY.chmod(0o644)
+    write(payload)
+    print(f"{len(payload)} bytes written to {ENTRY}")
     print(LINE)
 
 
