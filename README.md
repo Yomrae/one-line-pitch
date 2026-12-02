@@ -10,6 +10,8 @@ One line, under 140 characters, that pitches an original game idea to a publishe
 
 > Echo Notary: one shared co-op save per server, so you enter the boss fight carrying whichever flasks the last dead stranger sold you.
 
+A rogue-like where death is a trade: every run you die in puts your loot on the auction block for the next player, and the boss fight only ends when the two of you agree a price for a flask mid-swing.
+
 ## Run it
 
 ```sh
