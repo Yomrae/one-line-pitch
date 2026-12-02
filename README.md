@@ -6,13 +6,17 @@
 
 One line, under 140 characters, that pitches an original game idea to a publisher: it names the game and shows its hook, and it is written straight to `/output/entry.txt` by `main.py`.
 
+## The pitch
+
+> Echo Notary: one shared co-op save per server, so you enter the boss fight carrying whichever flasks the last dead stranger sold you.
+
 ## Run it
 
 ```sh
 python3 main.py
 ```
 
-The program writes one line to `/output/entry.txt` (it makes the folder when missing) and prints it.
+The program writes the line to `/output/entry.txt` (it makes the folder when missing), keeps it ASCII, refuses a line outside 1 to 140 characters, leaves the file readable by every user and prints it.
 
 ---
 

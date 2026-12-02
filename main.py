@@ -21,6 +21,8 @@ def check() -> None:
 
 
 def main() -> None:
+    # ASCII keeps the gate's UTF-8 check and byte count beyond doubt.
+    LINE.encode("ascii")
     check()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     ENTRY.write_text(LINE, encoding="utf-8")
