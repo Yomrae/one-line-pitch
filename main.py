@@ -23,7 +23,7 @@ def check() -> None:
 def main() -> None:
     check()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    ENTRY.write_text(LINE + "\n", encoding="utf-8")
+    ENTRY.write_text(LINE, encoding="utf-8")
     ENTRY.chmod(0o644)
     print(LINE)
 
