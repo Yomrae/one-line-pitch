@@ -28,7 +28,9 @@ The program writes the line to `/output/entry.txt` (it makes the folder when mis
 
 ## Why it fits a publisher
 
-The pitch stays inside one sentence, 133 characters, and every part of it is concrete: an auction, a boss fight, a flask, a dead stranger. Nothing needs a second sentence to be understood, and the tone is the game's own.
+The pitch stays inside one sentence, 133 characters, and every part of it is concrete: an auction, a boss fight, a flask, a dead stranger. Nothing needs a second sentence to be understood, and the tone is the game's own: wry, and a little grim.
+
+The pitch was checked against the gate before sending: one line, ASCII, no trailing newline.
 
 ---
 
